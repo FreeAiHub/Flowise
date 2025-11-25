@@ -1,0 +1,125 @@
+{
+  "id": "agent-tool-chatbot",
+  "name": "Agent with Tools Chatbot",
+  "description": "Conversational agent using tools like search and calculator for dynamic responses.",
+  "dataType": "chatflow",
+  "updatedAt": "2025-11-25",
+  "nodes": [
+    {
+      "id": "agent",
+      "type": "zeroShotAgent",
+      "position": {
+        "x": 600,
+        "y": 200
+      },
+      "data": {
+        "label": "Agent",
+        "type": "Zero Shot Agent",
+        "node": {
+          "prefix": "You are a helpful assistant",
+          "systemMessage": "Answer user questions using available tools."
+        },
+        "width": 210,
+        "height": 82,
+        "selected": false,
+        "positionAbsolute": {
+          "x": 600,
+          "y": 200
+        }
+      }
+    },
+    {
+      "id": "llm",
+      "type": "openaiChat",
+      "position": {
+        "x": 900,
+        "y": 200
+      },
+      "data": {
+        "label": "LLM",
+        "type": "OpenAI Chat",
+        "node": {
+          "apiKey": "{{openaiApiKey}}",
+          "modelName": "gpt-4o-mini"
+        },
+        "width": 210,
+        "height": 82,
+        "selected": false,
+        "positionAbsolute": {
+          "x": 900,
+          "y": 200
+        }
+      }
+    },
+    {
+      "id": "search-tool",
+      "type": "serpAPI",
+      "position": {
+        "x": 300,
+        "y": 100
+      },
+      "data": {
+        "label": "Search Tool",
+        "type": "SerpAPI",
+        "node": {
+          "apiKey": "{{serperApiKey}}",
+          "name": "search",
+          "description": "Search the web for current information"
+        },
+        "width": 210,
+        "height": 82,
+        "selected": false,
+        "positionAbsolute": {
+          "x": 300,
+          "y": 100
+        }
+      }
+    },
+    {
+      "id": "calculator-tool",
+      "type": "mathJs",
+      "position": {
+        "x": 300,
+        "y": 300
+      },
+      "data": {
+        "label": "Calculator Tool",
+        "type": "Math Js",
+        "node": {
+          "name": "calculator",
+          "description": "Useful for math calculations"
+        },
+        "width": 210,
+        "height": 82,
+        "selected": false,
+        "positionAbsolute": {
+          "x": 300,
+          "y": 300
+        }
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge-agent-llm",
+      "source": "agent",
+      "sourceHandle": "o1",
+      "target": "llm",
+      "targetHandle": "i1"
+    },
+    {
+      "id": "edge-search-agent",
+      "source": "search-tool",
+      "sourceHandle": "o1",
+      "target": "agent",
+      "targetHandle": "t1"
+    },
+    {
+      "id": "edge-calculator-agent",
+      "source": "calculator-tool",
+      "sourceHandle": "o1",
+      "target": "agent",
+      "targetHandle": "t2"
+    }
+  ]
+}
