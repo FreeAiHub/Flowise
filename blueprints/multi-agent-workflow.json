@@ -1,0 +1,126 @@
+{
+  "id": "multi-agent-workflow",
+  "name": "Multi-Agent Workflow",
+  "description": "Sequential agents workflow with research agent, writer agent, and reviewer agent for content generation.",
+  "dataType": "chatflow",
+  "updatedAt": "2025-11-25",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "position": {
+        "x": 100,
+        "y": 200
+      },
+      "data": {
+        "label": "Start",
+        "type": "Start",
+        "width": 210,
+        "height": 82
+      }
+    },
+    {
+      "id": "research-agent",
+      "type": "agent",
+      "position": {
+        "x": 400,
+        "y": 100
+      },
+      "data": {
+        "label": "Research Agent",
+        "type": "Agent",
+        "node": {
+          "tools": ["search"]
+        }
+      }
+    },
+    {
+      "id": "writer-agent",
+      "type": "agent",
+      "position": {
+        "x": 400,
+        "y": 300
+      },
+      "data": {
+        "label": "Writer Agent",
+        "type": "Agent",
+        "node": {}
+      }
+    },
+    {
+      "id": "reviewer-agent",
+      "type": "agent",
+      "position": {
+        "x": 700,
+        "y": 200
+      },
+      "data": {
+        "label": "Reviewer Agent",
+        "type": "Agent",
+        "node": {}
+      }
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "position": {
+        "x": 1000,
+        "y": 200
+      },
+      "data": {
+        "label": "End",
+        "type": "End",
+        "width": 210,
+        "height": 82
+      }
+    },
+    {
+      "id": "llm-shared",
+      "type": "openaiChat",
+      "position": {
+        "x": 900,
+        "y": 100
+      },
+      "data": {
+        "label": "LLM",
+        "type": "OpenAI Chat",
+        "node": {
+          "apiKey": "{{openaiApiKey}}",
+          "modelName": "gpt-4o-mini"
+        }
+      }
+    }
+  ],
+  "edges": [
+    {
+      "source": "start",
+      "sourceHandle": "o1",
+      "target": "research-agent",
+      "targetHandle": "i1"
+    },
+    {
+      "source": "research-agent",
+      "sourceHandle": "o1",
+      "target": "writer-agent",
+      "targetHandle": "i1"
+    },
+    {
+      "source": "writer-agent",
+      "sourceHandle": "o1",
+      "target": "reviewer-agent",
+      "targetHandle": "i1"
+    },
+    {
+      "source": "reviewer-agent",
+      "sourceHandle": "o1",
+      "target": "end",
+      "targetHandle": "i1"
+    },
+    {
+      "source": "llm-shared",
+      "sourceHandle": "o1",
+      "target": "research-agent",
+      "targetHandle": "llm"
+    }
+  ]
+}

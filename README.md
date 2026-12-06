@@ -84,6 +84,49 @@ Download and Install [NodeJS](https://nodejs.org/en/download) >= 20.0.0
     ```
 
 ## 👨‍💻 Developers
+## 🔵 Blueprints
+
+Get started instantly with pre-built AI agent templates. These blueprints are popular Flowise flows for common use cases.
+
+### Available Blueprints
+
+| Blueprint | Description | Use Case |
+|-----------|-------------|----------|
+| [`simple-rag-chatbot.json`](blueprints/simple-rag-chatbot.json) | Basic RAG pipeline with document loader, splitter, embeddings, vector store, and QA chain | Document Q&A chatbot |
+| [`agent-tool-chatbot.json`](blueprints/agent-tool-chatbot.json) | Zero-shot agent with web search and calculator tools | Dynamic conversations requiring external data/math |
+| [`multi-agent-workflow.json`](blueprints/multi-agent-workflow.json) | Sequential multi-agent pipeline (research -> write -> review) | Content generation workflows |
+
+### Import Instructions
+
+1. Start Flowise:
+   ```bash
+   npx flowise start
+   ```
+2. Open [http://localhost:3000](http://localhost:3000)
+3. Create New Chatflow → Import → From JSON
+4. Copy-paste blueprint JSON or upload the `.json` file
+5. Configure credentials (e.g., OpenAI API key)
+6. Save and test the flow
+
+### Quick Deploy Production Project (Docker)
+
+No development needed - deploy a working Flowise instance with blueprints in minutes:
+
+```bash
+git clone https://github.com/FreeAiHub/Flowise
+cd Flowise
+cp docker/.env.example docker/.env
+# Edit docker/.env: add OPENAI_API_KEY, etc.
+cd docker
+docker compose up -d
+```
+
+- Access: [http://localhost:3000](http://localhost:3000)
+- Import any blueprint above
+- Scale with Docker Compose for production
+
+Monitor official FlowiseAI/Flowise for updates and new blueprints.
+
 
 Flowise has 3 different modules in a single mono repository.
 

@@ -1,0 +1,185 @@
+{
+  "id": "simple-rag-chatbot",
+  "name": "Simple RAG Chatbot",
+  "description": "A basic Retrieval Augmented Generation (RAG) chatbot using document loader, embeddings, vector store, and conversational retrieval QA chain.",
+  "dataType": "chatflow",
+  "updatedAt": "2025-11-25",
+  "nodes": [
+    {
+      "id": "doc-loader",
+      "type": "textLoader",
+      "position": {
+        "x": 100,
+        "y": 200
+      },
+      "data": {
+        "label": "Document Loader",
+        "type": "Text Loader",
+        "node": {
+          "text": "Paste your document content here or upload files in UI.",
+          "loadFile": false
+        },
+        "width": 210,
+        "height": 82,
+        "selected": false,
+        "positionAbsolute": {
+          "x": 100,
+          "y": 200
+        }
+      }
+    },
+    {
+      "id": "text-splitter",
+      "type": "textSplitter",
+      "position": {
+        "x": 400,
+        "y": 200
+      },
+      "data": {
+        "label": "Text Splitter",
+        "type": "Text Splitter",
+        "node": {
+          "chunkSize": 1000,
+          "chunkOverlap": 200
+        },
+        "width": 210,
+        "height": 82,
+        "selected": false,
+        "positionAbsolute": {
+          "x": 400,
+          "y": 200
+        }
+      }
+    },
+    {
+      "id": "embeddings",
+      "type": "openaiEmbeddings",
+      "position": {
+        "x": 700,
+        "y": 200
+      },
+      "data": {
+        "label": "Embeddings",
+        "type": "OpenAI Embeddings",
+        "node": {
+          "apiKey": "{{openaiApiKey}}",
+          "modelName": "text-embedding-ada-002"
+        },
+        "width": 210,
+        "height": 82,
+        "selected": false,
+        "positionAbsolute": {
+          "x": 700,
+          "y": 200
+        }
+      }
+    },
+    {
+      "id": "vector-store",
+      "type": "inMemoryVectorStore",
+      "position": {
+        "x": 1000,
+        "y": 200
+      },
+      "data": {
+        "label": "Vector Store",
+        "type": "In-Memory Vector Store",
+        "node": {
+          "topK": 4
+        },
+        "width": 210,
+        "height": 82,
+        "selected": false,
+        "positionAbsolute": {
+          "x": 1000,
+          "y": 200
+        }
+      }
+    },
+    {
+      "id": "qa-chain",
+      "type": "conversationalRetrievalQAChain",
+      "position": {
+        "x": 1300,
+        "y": 200
+      },
+      "data": {
+        "label": "Conversational QA",
+        "type": "Conversational Retrieval QA Chain",
+        "node": {
+          "memoryKey": "chatHistory",
+          "returnSourceDocuments": true
+        },
+        "width": 210,
+        "height": 82,
+        "selected": false,
+        "positionAbsolute": {
+          "x": 1300,
+          "y": 200
+        }
+      }
+    },
+    {
+      "id": "llm",
+      "type": "openaiChat",
+      "position": {
+        "x": 1600,
+        "y": 200
+      },
+      "data": {
+        "label": "LLM",
+        "type": "OpenAI Chat",
+        "node": {
+          "apiKey": "{{openaiApiKey}}",
+          "modelName": "gpt-4o-mini",
+          "temperature": 0.1,
+          "maxTokens": 4000
+        },
+        "width": 210,
+        "height": 82,
+        "selected": false,
+        "positionAbsolute": {
+          "x": 1600,
+          "y": 200
+        }
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge-doc-split",
+      "source": "doc-loader",
+      "sourceHandle": "o1",
+      "target": "text-splitter",
+      "targetHandle": "i1"
+    },
+    {
+      "id": "edge-split-embed",
+      "source": "text-splitter",
+      "sourceHandle": "o1",
+      "target": "embeddings",
+      "targetHandle": "i1"
+    },
+    {
+      "id": "edge-embed-vector",
+      "source": "embeddings",
+      "sourceHandle": "o1",
+      "target": "vector-store",
+      "targetHandle": "i1"
+    },
+    {
+      "id": "edge-vector-qa",
+      "source": "vector-store",
+      "sourceHandle": "o1",
+      "target": "qa-chain",
+      "targetHandle": "i1"
+    },
+    {
+      "id": "edge-qa-llm",
+      "source": "qa-chain",
+      "sourceHandle": "o2",
+      "target": "llm",
+      "targetHandle": "i1"
+    }
+  ]
+}
